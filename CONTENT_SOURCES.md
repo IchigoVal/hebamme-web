@@ -1,8 +1,14 @@
-# Fachliche Quellen für allgemeine Website-Informationen
+# Quellen zu Hebammenhilfe und Vorstellung
 
 Recherchestand: 19.09.2026
 
-Diese Datei dokumentiert die Quellen für allgemeine Aussagen über Hebammenhilfe. Die Aussagen beschreiben nicht automatisch das Angebot oder die Verfügbarkeit von Marina Rymmer.
+Diese Datei dokumentiert die Quellen für allgemeine Aussagen über Hebammenhilfe und für die Vorstellung von Marina Rymmer.
+
+## Über Marina
+
+- Name, Berufsbezeichnung, Ort und Betreuungssprachen entsprechen den bestehenden Angaben der Website.
+- Der Text zur Begleitung stützt sich auf die Abschnitte „Schwangerschaft“, „Individuelle Geburtsvorbereitung“ und „Wochenbett“ in [MARINA_LEISTUNGEN.md](MARINA_LEISTUNGEN.md).
+- Die Initialen sind ein typografisches Namenszeichen. Der Vorstellungstext und die russische Fassung bleiben bis zur Freigabe durch Marina redaktionelle Entwürfe.
 
 ## Verwendete Quellen
 

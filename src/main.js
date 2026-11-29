@@ -102,9 +102,8 @@ const translations = {
     profile: {
       title: 'Über Marina',
       introduction: 'Ich bin Marina Rymmer, Hebamme in Nürnberg. Ich begleite dich auf Deutsch und Russisch.',
-      portrait: 'Marina Rymmer · Hebamme',
-      pendingTitle: 'Persönlich begleitet',
-      pending: 'Ich begleite dich während der Schwangerschaft, in der Vorbereitung auf deine Geburt und in der ersten Zeit mit deinem Baby. Dabei ist Platz für deine Fragen und das, was dich gerade beschäftigt.',
+      initials: 'MR',
+      approach: 'In der Schwangerschaft und bei der Geburtsvorbereitung nehme ich mir Zeit für deine Fragen. Nach der Geburt begleite ich dich und dein Baby zu Hause und unterstütze euch im neuen Alltag.',
     },
     reviews: {
       title: 'Erfahrungen von Familien',
@@ -239,10 +238,9 @@ const translations = {
     },
     profile: {
       title: 'О Марине',
-      introduction: 'Я Марина Риммер, акушерка в Нюрнберге. Я сопровождаю вас на немецком и русском языках.',
-      portrait: 'Марина Риммер · Акушерка',
-      pendingTitle: 'Индивидуальное сопровождение',
-      pending: 'Я сопровождаю вас во время беременности, при подготовке к родам и в первое время с малышом. Здесь есть место для ваших вопросов и того, что вас сейчас волнует.',
+      introduction: 'Я Марина Риммер, акушерка в Нюрнберге. Работаю на немецком и русском языках.',
+      initials: 'МР',
+      approach: 'Во время беременности и подготовки к родам я уделяю время вашим вопросам. После родов я навещаю вас с малышом дома и помогаю вам освоиться в новом ритме жизни.',
     },
     reviews: {
       title: 'Отзывы семей',
