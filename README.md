@@ -4,6 +4,8 @@ Lokale Entwicklungsversion der Website von Marina Rymmer. Die Website verwendet 
 
 ## Entwicklung und Prüfung
 
+Die [lokale Farbvorschau](preview/README.md) zeigt die Website in acht umschaltbaren Farbwelten. Dort sind auch die Rückkehrpunkte für den Projektstand vor den Experimenten dokumentiert.
+
 Voraussetzungen: Node.js 22 und npm. Abhängigkeiten mit `npm ci` installieren; `npm run dev` startet den Entwicklungsserver. `npm test` prüft die Review- und Leistungsdaten, `npm run build` erzeugt den Produktionsbuild in `dist/`, und `npm run preview` zeigt diesen lokal an. Vor `dev` und `build` werden die Daten automatisch aufbereitet. Die relative Vite-Basis erlaubt den Betrieb in einem Unterverzeichnis; der bestehende GitHub-Actions-Workflow deployt nur bei entsprechender Einrichtung des jeweiligen Repositories.
 
 Für Browserprüfungen unter Windows mit Edge und Node 22 zuerst den Build erzeugen und `npm run preview -- --host 127.0.0.1 --port 4175 --strictPort` starten. Danach beispielsweise `node scripts/deep-pass-browser.mjs http://127.0.0.1:4175/ navigation` ausführen. Weitere Prüfphasen sind `marina-services`, `native-reviews`, `inquiry-legal`, `header-contact`, `interaction` und `final-implementation`. Berichte und Screenshots liegen in `%TEMP%/hebamme-astra-<phase>/` und werden beim nächsten Lauf derselben Phase überschrieben. `BROWSER_PATH` kann einen anderen Chromium-Browser wählen.
