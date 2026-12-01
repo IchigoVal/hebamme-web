@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
-    body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; background: #fffdf9; }
+    body { display: flex; height: 100dvh; flex-direction: column; font-family: system-ui, sans-serif; background: #fffdf9; }
     iframe { display: block; width: 100%; height: 100%; border: 0; }
     .preview-controls { position: fixed; z-index: 100; bottom: 1rem; left: 1rem; width: min(22rem, calc(100vw - 2rem)); color: #3b312c; font-size: .84rem; }
     .preview-controls button { min-height: 44px; padding: .45rem .7rem; border: 1px solid #bcaaa1; border-radius: .3rem; background: #fffdf9; color: inherit; cursor: pointer; font: inherit; text-align: left; }
@@ -122,9 +122,9 @@
       if (!style) {
         style = documentInFrame.createElement('style')
         style.id = 'local-background-preview'
-        documentInFrame.head.appendChild(style)
       }
       style.textContent = variant.css
+      if (documentInFrame.head.lastElementChild !== style) documentInFrame.head.appendChild(style)
     }
 
     buttons.forEach(button => button.addEventListener('click', () => {
