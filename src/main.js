@@ -48,7 +48,8 @@ const translations = {
       inquiryLink: 'Was gehört in meine Anfrage?',
     },
     services: {
-      title: 'Wann du anfragen kannst',
+      titleLead: 'Wann du',
+      titleAccent: 'anfragen kannst',
       cards: [
         {
           title: 'Sobald du schwanger bist',
@@ -108,7 +109,8 @@ const translations = {
       approach: 'Du kannst dich in der Schwangerschaft, zur Geburtsvorbereitung und nach der Geburt an mich wenden. Bei meiner Arbeit ist mir besonders wichtig, dass [ergänzen, woran Familien deine Art der Begleitung merken].',
     },
     reviews: {
-      title: 'Erfahrungen von Familien',
+      titleLead: 'Erfahrungen',
+      titleAccent: 'von Familien',
       intro: 'Persönliche Einblicke in die Begleitung durch Marina.',
     },
     contact: {
@@ -186,7 +188,8 @@ const translations = {
       inquiryLink: 'Что написать в первом сообщении?',
     },
     services: {
-      title: 'Когда стоит написать',
+      titleLead: 'Когда стоит',
+      titleAccent: 'написать',
       cards: [
         {
           title: 'Как только вы узнали о беременности',
@@ -247,7 +250,8 @@ const translations = {
       approach: 'Ко мне можно обратиться во время беременности, при подготовке к родам и после рождения ребёнка. В моей работе для меня особенно важно, чтобы [добавить, что семьи замечают в вашем подходе].',
     },
     reviews: {
-      title: 'Отзывы семей',
+      titleLead: 'Отзывы',
+      titleAccent: 'семей',
       intro: 'Личный опыт семей, которых сопровождала Марина.',
     },
     contact: {

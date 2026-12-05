@@ -1,9 +1,24 @@
 import { defineConfig } from 'vite';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
+
+const fontDirectory = new URL('./src/assets/fonts/', import.meta.url);
+const fontLicenses = {
+  name: 'font-licenses',
+  generateBundle() {
+    for (const name of readdirSync(fontDirectory).filter(file => file.endsWith('-OFL.txt'))) {
+      this.emitFile({
+        type: 'asset',
+        fileName: `font-licenses/${name}`,
+        source: readFileSync(new URL(name, fontDirectory)),
+      });
+    }
+  },
+};
 
 export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: mode === 'color-preview' ? [{
+  plugins: [fontLicenses, ...(mode === 'color-preview' ? [{
     name: 'color-preview-pages',
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' });
@@ -12,7 +27,7 @@ export default defineConfig(({ mode }) => ({
       if (html.includes('<meta name="robots"')) return html;
       return html.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n  </head>');
     },
-  }] : [],
+  }] : [])],
   build: {
     rollupOptions: {
       input: {

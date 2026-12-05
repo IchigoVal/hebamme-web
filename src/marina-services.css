@@ -1,18 +1,18 @@
 /* Reference-led treatment of the confirmed services; scoped to this section. */
 .marina-services-section { background: #faf4f1; }
 .marina-services-heading { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(2.5rem, 4vw, 4rem); margin-bottom: clamp(3rem, 4vw, 4rem); }
-.marina-services-heading h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1.04; }
+.marina-services-heading h2 { font-size: var(--feature-title-size); line-height: 1.04; }
 .marina-services-introduction { max-width: 50rem; padding-left: clamp(2rem, 4vw, 4rem); border-left: 1px solid rgba(173, 105, 86, .38); color: var(--cocoa); font-size: 1rem; line-height: 1.6; }
-.marina-services-introduction p:first-child { color: var(--ink); font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.35rem, 2vw, 1.9rem); font-weight: 600; line-height: 1.24; }
+.marina-services-introduction p:first-child { color: var(--ink); font-family: var(--font-display); font-size: clamp(1.35rem, 2vw, 1.9rem); font-weight: 600; line-height: 1.24; }
 .marina-services-introduction p + p { margin-top: .65rem; }
 .marina-services-list { display: grid; gap: .65rem; }
 .marina-service { border-bottom: 1px solid rgba(59, 49, 44, .1); border-radius: .5rem; background: #f5e7e2; scroll-margin-top: calc(var(--header-height) + 1.5rem); }
 .marina-service[open] { background: #efdbd5; }
 .marina-service summary { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 2.75rem; align-items: center; gap: 1.25rem; min-height: 5.75rem; padding: 1.15rem 1.5rem; border-radius: .5rem; list-style: none; cursor: pointer; scroll-margin-top: calc(var(--header-height) + 1rem); }
 .marina-service summary::-webkit-details-marker { display: none; }
-.marina-service-number { display: grid; width: 3.1rem; height: 3.1rem; place-items: center; border-radius: 50%; background: rgba(173, 105, 86, .13); color: var(--clay-dark); font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+.marina-service-number { display: grid; width: 3.1rem; height: 3.1rem; place-items: center; border-radius: 50%; background: rgba(173, 105, 86, .13); color: var(--clay-dark); font-family: var(--font-display); font-size: 1.55rem; font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
 .marina-service-overview { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr); align-items: center; min-width: 0; }
-.marina-service-title { display: block; padding-right: 1.5rem; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.25rem, 1.65vw, 1.6rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.22; hyphens: auto; overflow-wrap: anywhere; text-wrap: balance; }
+.marina-service-title { display: block; padding-right: 1.5rem; color: var(--clay-dark); font-family: var(--font-heading); font-size: clamp(1.25rem, 1.65vw, 1.6rem); font-weight: var(--heading-weight); letter-spacing: -.02em; line-height: 1.22; hyphens: auto; overflow-wrap: anywhere; text-wrap: balance; }
 .marina-service-intro, .marina-service-topics { display: block; grid-column: 2; padding-left: clamp(1.5rem, 3vw, 2.5rem); border-left: 1px solid rgba(173, 105, 86, .42); line-height: 1.5; }
 .marina-service-intro { align-self: end; font-size: .97rem; font-weight: 600; }
 .marina-service-topics { align-self: start; padding-top: .3rem; color: #625751; font-size: .86rem; }
@@ -29,7 +29,8 @@
 .marina-service-body { padding: 0 .7rem .7rem; }
 .marina-service-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: .3rem; background: #fcf6f3; font-size: .94rem; line-height: 1.75; hyphens: auto; overflow-wrap: anywhere; }
 .marina-service-text > p, .marina-service-text > ul { grid-column: 1 / -1; max-width: 48rem; }
-.marina-service-text h4 { margin: 0 0 1rem; color: color-mix(in srgb, var(--clay-dark) 65%, var(--ink)); font-family: inherit; font-size: 1.06rem; font-weight: 650; line-height: 1.45; }
+.marina-service-text h4 { margin: 0 0 1rem; font-size: 1.06rem; line-height: 1.45; }
+.marina-service-text h4:lang(de) { font-family: inherit; font-weight: 650; }
 .marina-service-text p { margin: 0; }
 .marina-service-text ul { display: grid; gap: .55rem; margin: 0; padding-left: 1.15rem; }
 .marina-service-text li { padding-left: .15rem; }
