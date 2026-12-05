@@ -8,7 +8,7 @@ Diese Datei dokumentiert die Quellen für allgemeine Aussagen über Hebammenhilf
 
 - Name, Berufsbezeichnung, Ort und Betreuungssprachen entsprechen den bestehenden Angaben der Website.
 - Der Text zur Begleitung stützt sich auf die Abschnitte „Schwangerschaft“, „Individuelle Geburtsvorbereitung“ und „Wochenbett“ in [MARINA_LEISTUNGEN.md](MARINA_LEISTUNGEN.md).
-- Die Initialen sind ein typografisches Namenszeichen. Der Vorstellungstext und die russische Fassung bleiben bis zur Freigabe durch Marina redaktionelle Entwürfe.
+- Die Porträtfläche wartet auf ein Foto von Marina. Die eckigen Klammern markieren fehlende Angaben zu Berufsjahren, Werdegang und persönlichem Ansatz. Der Text und die russische Fassung bleiben bis zu Marinas Freigabe Entwürfe.
 
 ## Verwendete Quellen
 

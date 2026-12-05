@@ -101,9 +101,11 @@ const translations = {
     },
     profile: {
       title: 'Über Marina',
-      introduction: 'Ich bin Marina Rymmer, Hebamme in Nürnberg. Ich begleite dich auf Deutsch und Russisch.',
-      initials: 'MR',
-      approach: 'In der Schwangerschaft und bei der Geburtsvorbereitung nehme ich mir Zeit für deine Fragen. Nach der Geburt begleite ich dich und dein Baby zu Hause und unterstütze euch im neuen Alltag.',
+      portrait: 'Platz für Marinas Porträt',
+      draft: 'Textentwurf',
+      introduction: 'Hallo, ich bin Marina Rymmer und arbeite seit [Anzahl] Jahren als Hebamme. In Nürnberg begleite ich Familien auf Deutsch und Russisch.',
+      background: 'Mein Weg zur Hebamme begann mit [ergänzen, wie du zum Beruf gekommen bist]. Besonders geprägt hat mich [eine Erfahrung oder berufliche Station ergänzen].',
+      approach: 'Du kannst dich in der Schwangerschaft, zur Geburtsvorbereitung und nach der Geburt an mich wenden. Bei meiner Arbeit ist mir besonders wichtig, dass [ergänzen, woran Familien deine Art der Begleitung merken].',
     },
     reviews: {
       title: 'Erfahrungen von Familien',
@@ -238,9 +240,11 @@ const translations = {
     },
     profile: {
       title: 'О Марине',
-      introduction: 'Я Марина Риммер, акушерка в Нюрнберге. Работаю на немецком и русском языках.',
-      initials: 'МР',
-      approach: 'Во время беременности и подготовки к родам я уделяю время вашим вопросам. После родов я навещаю вас с малышом дома и помогаю вам освоиться в новом ритме жизни.',
+      portrait: 'Место для портрета Марины',
+      draft: 'Черновик текста',
+      introduction: 'Здравствуйте, я Марина Риммер. Я работаю акушеркой [количество лет]. В Нюрнберге я помогаю семьям на немецком и русском языках.',
+      background: 'Мой путь в профессию начался с того, что [добавить, как вы пришли в профессию]. На меня особенно повлиял [добавить важный опыт или этап работы].',
+      approach: 'Ко мне можно обратиться во время беременности, при подготовке к родам и после рождения ребёнка. В моей работе для меня особенно важно, чтобы [добавить, что семьи замечают в вашем подходе].',
     },
     reviews: {
       title: 'Отзывы семей',

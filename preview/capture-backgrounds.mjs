@@ -5,8 +5,9 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-const origin = 'http://127.0.0.1:5176'
-const previewUrl = new URL('/preview/background-compare.html', origin)
+const baseUrl = new URL(process.argv[2] || 'http://127.0.0.1:5176/')
+if (!baseUrl.pathname.endsWith('/')) baseUrl.pathname += '/'
+const previewUrl = new URL('preview/background-compare.html', baseUrl)
 const variants = ['original', 'a', 'b', 'c', 'd', 'e', 'f', 'g']
 const sections = {
   hero: '.hero-section',
@@ -39,7 +40,7 @@ const contrastRoles = {
     '.marina-service-text h4', '.marina-service-text li', '.marina-service-inquire', '.marina-service-close',
     '.services-section h2', '.service-card__number', '.service-card__body h3', '.service-card__body p',
     '.services-position__total', '.personal-section h2', '.personal-introduction',
-    '.personal-approach', '.personal-mark',
+    '.personal-approach', '.personal-draft', '.personal-portrait-placeholder',
     '.reviews-section h2', '.reviews-average', '.reviews-total', '.reviews-source', '.reviews-google-link',
     '.review-author', '.review-date', '.review-text', '.review-toggle', '.reviews-progress',
     '.faq-section h2', '.faq-list summary', '.faq-answer p', '.contact-identity p', '.contact-direct-phone',
@@ -306,7 +307,7 @@ try {
       return [view.innerWidth, view.innerHeight]
     })
     await setViewport(...embeddedViewport)
-    await openSite(new URL('/', origin).href, false)
+    await openSite(baseUrl.href, false)
     await evaluate(language => document.querySelector(`[data-lang-option="${language}"]`).click(), language)
     await evaluate(async () => { await document.fonts.ready })
     const production = await waitFor(async () => {
