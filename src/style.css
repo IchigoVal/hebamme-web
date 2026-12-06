@@ -90,6 +90,7 @@ h3 { font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
 .desktop-nav { gap: clamp(1.1rem, 2vw, 2rem); }
 .desktop-nav a { display: inline-flex; min-height: 2.75rem; align-items: center; transition: color var(--motion-ui) var(--ease-ui); }
 .desktop-nav a, .legal-header-nav a { position: relative; color: var(--ink-soft); font-size: .82rem; font-weight: 400; }
+.desktop-nav a, .mobile-nav-card > a:not(.btn) { color: var(--cocoa); }
 .desktop-nav a::after, .legal-header-nav a::after { position: absolute; right: 0; bottom: -.45rem; left: 0; height: 1px; background: var(--clay); content: ''; transform: scaleX(0); transform-origin: right; transition: transform 180ms ease; }
 .desktop-nav a:hover::after, .desktop-nav a:focus-visible::after, .legal-header-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .desktop-nav a::after { bottom: .25rem; transition: transform var(--motion-ui) var(--ease-ui); }
