@@ -170,7 +170,7 @@ try {
       assert(metrics.links.filter(l=>l.href.startsWith('tel:')).every(l=>l.href===({'112':'tel:112','116117':'tel:116117'}[l.text] || 'tel:+4917623488396')) && metrics.links.filter(l=>l.href.startsWith('sms:')).every(l=>l.href==='sms:+4917623488396'),`${width}/${language}: telephone and SMS targets`)
       if (phase === 'interaction') {
         assert(await evaluate(`(() => {
-          const controls=[...document.querySelectorAll('.btn, .lang-switch__button, .menu-toggle, .services-controls button, .faq-list summary, .hero-inquiry-link, .contact-direct-phone, .desktop-nav a')].filter(e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden');
+          const controls=[...document.querySelectorAll('.btn, .lang-switch__button, .menu-toggle, .services-controls button, .faq-list summary, .contact-direct-phone, .desktop-nav a')].filter(e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden');
           return controls.every(e=>{const r=e.getBoundingClientRect();return r.width>=44 && r.height>=44});
         })()`),`${width}/${language}: interaction targets at least 44px`)
         assert(await evaluate(`[...document.querySelectorAll('.btn')].filter(e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden').every(e=>{const label=e.querySelector('.btn__label').getBoundingClientRect(),icon=e.querySelector('.btn__icon').getBoundingClientRect();return label.right<icon.left && label.width>0 && icon.width>=30})`),`${width}/${language}: button labels and icons fit`)
@@ -279,7 +279,7 @@ try {
       await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1,buttons:1})
       await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x:1,y:1})
     }
-    for (const [name,selector] of [['inline-link','.hero-inquiry-link'],['card','.service-card'],['faq','.faq-list summary'],['navigation','.desktop-nav a']]) {
+    for (const [name,selector] of [['phone-link','.contact-direct-phone'],['card','.service-card'],['faq','.faq-list summary'],['navigation','.desktop-nav a']]) {
       await send('Input.dispatchMouseEvent',{type:'mouseMoved',...await pointFor(selector)})
       await wait(300)
       assert(await evaluate(`document.querySelector(${JSON.stringify(selector)}).matches(':hover')`),`${name}: pointer hover reached`)
@@ -325,7 +325,7 @@ try {
       await click('.faq-list summary')
       assert(await evaluate(`parseFloat(getComputedStyle(document.querySelector('.faq-answer')).animationDuration)<0.001 && parseFloat(getComputedStyle(document.querySelector('.btn')).transitionDuration)<0.001 && parseFloat(getComputedStyle(document.querySelector('.services-progress'),'::after').transitionDuration)<0.001`),'reduced motion: button, FAQ and progress animations disabled')
     }
-    for (const selector of ['.hero-inquiry-link','.desktop-nav a[href="#hebammenhilfe"]']) {
+    for (const selector of ['.desktop-nav a[href="#kontakt"]','.desktop-nav a[href="#hebammenhilfe"]']) {
       await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false})
       await click(selector)
       await wait(150)

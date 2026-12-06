@@ -47,7 +47,7 @@ Begleitend bei ausgewählten Schwangerschaftsbeschwerden und zur Geburtsvorberei
 
 ## 02 · INDIVIDUELLE GEBURTSVORBEREITUNG
 
-Gut informiert. Sicherer fühlen. Vertrauen gewinnen.
+Gut vorbereitet und mit Vertrauen in die Geburt
 
 Persönlich · individuell · auf dich abgestimmt
 
@@ -128,7 +128,7 @@ Stillen und Ernährung dürfen individuell sein. Gemeinsam schauen wir, was zu d
 
 ## 05 · RUND UMS BABY
 
-Auch nach dem Wochenbett bleiben manchmal Fragen.
+Auch nach dem Wochenbett bin ich bei Fragen für dich da.
 
 Kinderschlaf · Beikost · Entwicklung · Familienalltag
 

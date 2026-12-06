@@ -57,6 +57,7 @@
   .marina-service-topics { padding-top: .25rem; }
 }
 @media (max-width: 719px) {
+  .marina-services-heading { gap: 1.25rem; margin-bottom: 2.5rem; }
   .marina-services-introduction { padding-left: 1rem; font-size: .94rem; }
   .marina-services-introduction p:first-child { font-size: 1.35rem; }
   .marina-service summary { grid-template-columns: 2rem minmax(0, 1fr) 2rem; align-items: start; gap: .5rem; padding: 1.1rem .75rem; }

@@ -27,13 +27,12 @@ const paints = {
   serviceCard: '.marina-service',
   heroButton: '.hero-actions .btn--primary',
   contactButton: '.contact-actions .btn--primary',
-  link: '.hero-inquiry-link',
 }
-const protectedPaints = ['header', 'contactPanel', 'contactProfile', 'serviceCard', 'heroButton', 'contactButton', 'link']
+const protectedPaints = ['header', 'contactPanel', 'contactProfile', 'serviceCard', 'heroButton', 'contactButton']
 const solidColors = { original: 'rgb(255, 253, 249)', a: 'rgb(250, 247, 245)', c: 'rgb(248, 244, 237)', d: 'rgb(245, 246, 240)' }
 const contrastRoles = {
   4.5: [
-    '.hero-section h1', '.eyebrow', '.hero-intro', '.hero-actions .btn', '.hero-inquiry-link',
+    '.hero-section h1', '.eyebrow', '.hero-intro', '.hero-actions .btn',
     '.brand-subline', '.desktop-nav a', '.lang-switch__button',
     '.marina-services-heading h2', '.marina-services-introduction p', '.marina-service-title',
     '.marina-service-intro', '.marina-service-topics', '.marina-service-number',

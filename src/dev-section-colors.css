@@ -18,8 +18,8 @@
   .dev-section-color-switch { display: grid; }
 
   :root.dev-section-colors-swapped {
-    --section-light: var(--cream);
-    --section-warm: var(--paper);
+    --section-light: var(--paper);
+    --section-warm: var(--cream);
   }
 }
 

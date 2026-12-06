@@ -23,7 +23,7 @@ export async function runHeaderContactChecks({base,send,evaluate,screenshot,wait
       const text = document.createRange()
       text.selectNodeContents(headline)
       const colors = [...document.querySelectorAll('main > section')].map(e => getComputedStyle(e).backgroundColor)
-      const sectionColors = ['rgb(255, 253, 249)', 'rgb(245, 239, 231)']
+      const sectionColors = ['rgb(245, 239, 231)', 'rgb(255, 253, 249)']
       const faqHeading = document.querySelector('.faq-section h2')
       const faqText = document.createRange()
       faqText.selectNodeContents(faqHeading)
@@ -40,7 +40,7 @@ export async function runHeaderContactChecks({base,send,evaluate,screenshot,wait
       }
     })()`)
     check(design.oneLine && design.subtitleCentered && (width>=720 || design.centered && design.weight===(language==='de'?'500':'400')),'single-line wordmark and centered subtitle, lighter on mobile')
-    check(design.alternates && design.accentProfile===(width<720),'two alternating section colors and mobile-only contact tint')
+    check(design.alternates && design.accentProfile,'two alternating section colors and the same contact tint across screen widths')
     if (width<720) check(design.faqFits,'FAQ heading fits on one line')
     if ([320,390,1440].includes(width)) await screenshot(width+'-'+language+'-header')
     await evaluate("document.querySelector('.contact-copy').scrollIntoView({block:'start',behavior:'instant'})")

@@ -23,7 +23,7 @@ const translations = {
       previousCard: 'Vorherige Karte',
       nextCard: 'Nächste Karte',
       floatingPhone: 'Marina Rymmer unter 0176 23488396 anrufen',
-      floatingSms: 'SMS an Marina Rymmer schreiben',
+      floatingSms: 'Nachricht an Marina Rymmer schreiben',
     },
     brand: {
       subline: 'Hebamme',
@@ -37,15 +37,14 @@ const translations = {
       contact: 'Kontakt',
     },
     cta: {
-      sms: 'SMS schreiben',
+      sms: 'Nachricht schreiben',
       call: '0176 23488396',
     },
     hero: {
       eyebrow: 'Hebamme in Nürnberg',
       title: 'Marina Rymmer',
       intro:
-        'Du suchst eine Hebamme? Schreib mir auf Deutsch oder Russisch. Ob ich dich betreuen kann, klären wir im direkten Kontakt.',
-      inquiryLink: 'Was gehört in meine Anfrage?',
+        'Ich begleite dich ein Stück auf deinem ganz besonderen Weg ins Muttersein. Dabei möchte ich dir mit Zeit, Herz und einem offenen Ohr zur Seite stehen. Ich freue mich darauf, dich kennenzulernen!',
     },
     services: {
       titleLead: 'Wann du',
@@ -98,7 +97,6 @@ const translations = {
     about: {
       title: 'Marina Rymmer',
       lead: 'Hebamme in Nürnberg',
-      languages: 'Deutsch / Русский',
     },
     profile: {
       title: 'Über Mich',
@@ -110,12 +108,11 @@ const translations = {
     reviews: {
       titleLead: 'Erfahrungen',
       titleAccent: 'von Familien',
-      intro: 'Persönliche Einblicke in die Begleitung durch Marina.',
+      intro: 'Das sagen Familien über meine Begleitung',
     },
     contact: {
       title: 'Deine erste Anfrage',
-      intro:
-        'Für den Anfang reichen diese Angaben – auf Deutsch oder Russisch:',
+      intro: 'Für den Anfang reichen diese Angaben:',
       details: ['Dein Name', 'Dein Wohnort', 'Errechneter Geburtstermin'],
       signoff: 'Ich freue mich darauf, dich kennenzulernen.',
       phone: 'Jetzt anrufen',
@@ -132,7 +129,7 @@ const translations = {
       emergency: 'Notfallnummern',
     },
     images: {
-      heroAlt: 'Anonymes atmosphärisches Motiv einer Schwangeren am Fenster',
+      heroAlt: 'Eine Mutter küsst ihr Baby auf den Kopf',
       step1Alt: 'Atmosphärisches Motiv einer Schwangerschaft',
       step2Alt: 'Atmosphärisches Motiv einer Schwangeren',
       step3Alt: 'Atmosphärisches Motiv eines Neugeborenen',
@@ -160,7 +157,7 @@ const translations = {
       previousCard: 'Предыдущая карточка',
       nextCard: 'Следующая карточка',
       floatingPhone: 'Позвонить Marina Rymmer по номеру 0176 23488396',
-      floatingSms: 'Написать SMS Марине Риммер',
+      floatingSms: 'Написать сообщение Марине Риммер',
     },
     brand: {
       subline: 'Акушерка',
@@ -174,15 +171,14 @@ const translations = {
       contact: 'Контакты',
     },
     cta: {
-      sms: 'Написать SMS',
+      sms: 'Написать сообщение',
       call: '0176 23488396',
     },
     hero: {
       eyebrow: 'Акушерка в Нюрнберге',
       title: 'Марина Риммер',
       intro:
-        'Ищете акушерку? Напишите мне по-русски или по-немецки. При общении мы уточним, смогу ли я вас сопровождать.',
-      inquiryLink: 'Что написать в первом сообщении?',
+        'Я буду рядом с вами на одном из этапов вашего особенного пути к материнству. Мне важно уделять вам время, поддерживать вас от всего сердца и внимательно слушать. Буду рада познакомиться с вами!',
     },
     services: {
       titleLead: 'Когда стоит',
@@ -236,7 +232,6 @@ const translations = {
     about: {
       title: 'Марина Риммер',
       lead: 'Акушерка в Нюрнберге',
-      languages: 'Русский / Deutsch',
     },
     profile: {
       title: 'Обо мне',
@@ -248,12 +243,11 @@ const translations = {
     reviews: {
       titleLead: 'Отзывы',
       titleAccent: 'семей',
-      intro: 'Личный опыт семей, которых сопровождала Марина.',
+      intro: 'Вот что семьи говорят о моей поддержке',
     },
     contact: {
       title: 'Первое обращение',
-      intro:
-        'Для начала достаточно этих сведений — по-русски или по-немецки:',
+      intro: 'Для начала достаточно этих сведений:',
       details: ['Ваше имя', 'Место жительства', 'Предполагаемая дата родов'],
       signoff: 'Буду рада с вами познакомиться.',
       phone: 'Позвонить',
@@ -270,7 +264,7 @@ const translations = {
       emergency: 'Экстренные номера',
     },
     images: {
-      heroAlt: 'Атмосферное изображение беременной женщины у окна без узнаваемого лица',
+      heroAlt: 'Мама целует малыша в голову',
       step1Alt: 'Атмосферное изображение на тему беременности',
       step2Alt: 'Атмосферное изображение беременной женщины',
       step3Alt: 'Атмосферное изображение новорождённого',
@@ -644,6 +638,21 @@ function initializeNavigationState() {
 
 applyLanguage(activeLanguage, false)
 setMenuState(false)
+
+const heroLayout = document.querySelector('.hero-layout')
+if (heroLayout && new URLSearchParams(location.search).get('mobil') === '2') {
+  const portrait = heroLayout.querySelector('.hero-visual')
+  const message = heroLayout.querySelector('.hero-message')
+  const mobileHero = matchMedia('(max-width: 719px), (max-width: 959px) and (max-height: 480px) and (orientation: landscape) and (pointer: coarse)')
+  // Keep the reading order aligned with the visual order when comparing the variants.
+  const placePortrait = () => {
+    if (mobileHero.matches) message.after(portrait)
+    else message.before(portrait)
+  }
+  mobileHero.addEventListener('change', placePortrait)
+  placePortrait()
+}
+
 initializeReveals()
 initializeFloatingContact()
 initializeMobileContact()
