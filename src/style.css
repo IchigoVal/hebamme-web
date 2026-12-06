@@ -393,7 +393,8 @@ html.reveal-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0
   .mobile-contact .btn { display: flex; width: min(100%, 24rem); min-height: 3rem; margin-inline: auto; }
   html.mobile-contact-visible { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
   html.mobile-contact-visible main :is(a, button, summary, [tabindex]) { scroll-margin-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
-  :is(.marina-services-section, .services-section, .faq-section) { padding-block-start: 3.75rem; }
+  .marina-services-section { padding-block: 3.75rem; }
+  :is(.services-section, .faq-section) { padding-block-start: 3.75rem; }
   .section-heading h2 + p { margin-top: 1.2rem; }
   .section-heading p { font-size: .94rem; }
   .section-heading--services { margin-bottom: 2.25rem; }
