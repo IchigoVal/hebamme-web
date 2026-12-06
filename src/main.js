@@ -103,7 +103,6 @@ const translations = {
     profile: {
       title: 'Über Mich',
       portrait: 'Platz für Marinas Porträt',
-      draft: 'Textentwurf',
       introduction: 'Hallo, ich bin Marina Rymmer und arbeite seit [Anzahl] Jahren als Hebamme. In Nürnberg begleite ich Familien auf Deutsch und Russisch.',
       background: 'Mein Weg zur Hebamme begann mit [ergänzen, wie du zum Beruf gekommen bist]. Besonders geprägt hat mich [eine Erfahrung oder berufliche Station ergänzen].',
       approach: 'Du kannst dich in der Schwangerschaft, zur Geburtsvorbereitung und nach der Geburt an mich wenden. Bei meiner Arbeit ist mir besonders wichtig, dass [ergänzen, woran Familien deine Art der Begleitung merken].',
@@ -242,7 +241,6 @@ const translations = {
     profile: {
       title: 'Обо мне',
       portrait: 'Место для портрета Марины',
-      draft: 'Черновик текста',
       introduction: 'Здравствуйте, я Марина Риммер. Я работаю акушеркой [количество лет]. В Нюрнберге я помогаю семьям на немецком и русском языках.',
       background: 'Мой путь в профессию начался с того, что [добавить, как вы пришли в профессию]. На меня особенно повлиял [добавить важный опыт или этап работы].',
       approach: 'Ко мне можно обратиться во время беременности, при подготовке к родам и после рождения ребёнка. В моей работе для меня особенно важно, чтобы [добавить, что семьи замечают в вашем подходе].',
@@ -651,3 +649,7 @@ initializeFloatingContact()
 initializeMobileContact()
 initializeServicesTrack()
 initializeNavigationState()
+
+if (import.meta.env.DEV && window === window.top && document.querySelector('.hero-section')) {
+  import('./dev-section-colors.js')
+}

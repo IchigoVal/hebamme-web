@@ -23,6 +23,10 @@ export async function runHeaderContactChecks({base,send,evaluate,screenshot,wait
       const text = document.createRange()
       text.selectNodeContents(headline)
       const colors = [...document.querySelectorAll('main > section')].map(e => getComputedStyle(e).backgroundColor)
+      const sectionColors = ['rgb(255, 253, 249)', 'rgb(245, 239, 231)']
+      const faqHeading = document.querySelector('.faq-section h2')
+      const faqText = document.createRange()
+      faqText.selectNodeContents(faqHeading)
       const profile = getComputedStyle(document.querySelector('.contact-profile'))
       const accent = getComputedStyle(headline).color
       return {
@@ -30,12 +34,14 @@ export async function runHeaderContactChecks({base,send,evaluate,screenshot,wait
         centered: Math.abs(name.left + name.right - box.left - box.right) < 1,
         subtitleCentered: subtitle.top >= name.bottom && Math.abs(name.left + name.right - subtitle.left - subtitle.right) < 1,
         weight: getComputedStyle(headline).fontWeight,
-        alternates: new Set(colors).size === 2 && colors.every((color, i) => color === colors[i % 2]),
+        alternates: colors.every((color, i) => color === sectionColors[i % sectionColors.length]),
+        faqFits: faqText.getClientRects().length === 1 && faqHeading.scrollWidth <= faqHeading.clientWidth + 1,
         accentProfile: profile.backgroundColor === accent
       }
     })()`)
     check(design.oneLine && design.subtitleCentered && (width>=720 || design.centered && design.weight===(language==='de'?'500':'400')),'single-line wordmark and centered subtitle, lighter on mobile')
     check(design.alternates && design.accentProfile===(width<720),'two alternating section colors and mobile-only contact tint')
+    if (width<720) check(design.faqFits,'FAQ heading fits on one line')
     if ([320,390,1440].includes(width)) await screenshot(width+'-'+language+'-header')
     await evaluate("document.querySelector('.contact-copy').scrollIntoView({block:'start',behavior:'instant'})")
     await wait(700)

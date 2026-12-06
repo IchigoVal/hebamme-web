@@ -1,7 +1,7 @@
 // Verify the localized introduction draft and reserved portrait space.
 export async function runPersonalProfileChecks({base,send,evaluate,screenshot,wait,click,assert,requests,translations}) {
   const cases=[]
-  const keys=['portrait','draft','title','introduction','background','approach']
+  const keys=['portrait','title','introduction','background','approach']
   for (const width of [320,375,390,768,1024,1440]) for (const language of ['de','ru']) {
     const label=width+'/'+language
     const check=(value,message)=>assert(value,label+': '+message)

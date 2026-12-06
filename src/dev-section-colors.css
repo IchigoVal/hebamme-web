@@ -1,0 +1,54 @@
+.dev-section-color-switch {
+  position: fixed;
+  z-index: 47;
+  inset-inline-start: .75rem;
+  bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+  display: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (min-width: 720px) and (hover: hover) and (pointer: fine) {
+  .dev-section-color-switch { display: grid; }
+
+  :root.dev-section-colors-swapped {
+    --section-light: var(--cream);
+    --section-warm: var(--paper);
+  }
+}
+
+.dev-section-color-switch::before,
+.dev-section-color-switch::after {
+  content: '';
+  grid-area: 1 / 1;
+  border-radius: 2rem;
+}
+
+.dev-section-color-switch::before {
+  width: 2.875rem;
+  height: 1.5rem;
+  border: 1px solid var(--cocoa);
+  background: var(--section-light);
+}
+
+.dev-section-color-switch::after {
+  width: 1rem;
+  height: 1rem;
+  background: var(--cocoa);
+  transform: translateX(-.625rem);
+}
+
+.dev-section-color-switch[aria-checked='true']::after {
+  transform: translateX(.625rem);
+}
+
+.dev-section-color-switch:focus-visible {
+  outline: 2px solid var(--cocoa);
+  outline-offset: 1px;
+}
