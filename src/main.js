@@ -625,7 +625,10 @@ function initializeNavigationState() {
   const update = () => {
     scheduled = false
     const offset = document.querySelector('.site-header').offsetHeight + 40
-    const current = sections.filter(section => section.getBoundingClientRect().top <= offset).at(-1)
+    const scroll = document.scrollingElement
+    // A short final section cannot always reach the sticky-header offset.
+    const atBottom = scroll.scrollTop > 0 && scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight <= 2
+    const current = atBottom ? sections.at(-1) : sections.filter(section => section.getBoundingClientRect().top <= offset).at(-1)
     links.forEach(link => {
       if (current?.id && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location')
       else link.removeAttribute('aria-current')

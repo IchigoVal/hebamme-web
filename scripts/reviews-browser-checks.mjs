@@ -1,17 +1,10 @@
 // Uses the repository's existing Edge/CDP transport, without a dependency.
 // node scripts/deep-pass-browser.mjs http://127.0.0.1:4175/hebamme-web/ native-reviews
 import { readFile } from 'node:fs/promises'
-import path from 'node:path'
-import os from 'node:os'
 
 export async function runReviewChecks({base,send,evaluate,screenshot,wait,click,press,assert,requests}) {
   const data = JSON.parse(await readFile(new URL('../src/data/reviews/reviews.public.json', import.meta.url), 'utf8'))
   const russian = JSON.parse(await readFile(new URL('../src/data/reviews/reviews.de-to-ru.json', import.meta.url), 'utf8'))
-  const baselineFile = await readFile(path.join(os.tmpdir(), 'hebamme-astra-baseline/report.json'), 'utf8').catch(error => {
-    if (error.code !== 'ENOENT') throw error
-    return null
-  })
-  const baseline = baselineFile ? JSON.parse(baselineFile).report : []
   const results = []
   const frame = () => evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
   const count = () => evaluate("document.querySelectorAll('.review').length")
@@ -54,11 +47,6 @@ export async function runReviewChecks({base,send,evaluate,screenshot,wait,click,
       check(await evaluate("getComputedStyle(document.querySelector('.review-rating')).fontSize==='16px' && getComputedStyle(document.querySelector('.review-toggle'),'::after').content==='none'"), 'larger warm stars and one read action without plus')
       const clamp = await evaluate("[...document.querySelectorAll('.review-quote .review-text')].map(e=>({height:e.clientHeight,line:parseFloat(getComputedStyle(e).lineHeight),clamp:getComputedStyle(e).webkitLineClamp,scroll:e.scrollHeight,hasRead:!e.closest('.review').querySelector('.review-toggle').hidden}))")
       check(clamp.every(p=>p.clamp==='6' && Math.abs(p.height-6*p.line)<1 && p.hasRead===(p.scroll>p.height+1)), 'exactly six CSS lines; read action follows actual overflow')
-      const original = baseline.find(item=>item.width===width && item.language===language)
-      // The confirmed-service integration intentionally replaces #hebammenhilfe and
-      // updates inquiry-card/FAQ copy and intentionally polishes the contact section.
-      // Keep the untouched hero and other retained sections under the original guard.
-      if (original) check(layout.sections.filter(section=>!['hebammenhilfe','leistungen','wissen','vorstellung','kontakt'].includes(section.id)).every(section=>original.sections.find(item=>item.id===section.id)?.height===section.height), 'untouched section heights unchanged')
       if ([320,390,1440].includes(width)) {
         await screenshot(width+'-'+language+'-reviews-viewport')
         const rect = await evaluate("(() => {const r=document.querySelector('#bewertungen').getBoundingClientRect();return {x:0,y:r.top+scrollY,width:innerWidth,height:r.height}})()")

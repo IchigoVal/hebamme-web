@@ -11,7 +11,7 @@ Arbeitsbranch ist `design/customer-feedback`. `checkpoint/before-customer-feedba
 | 3 | Logosymbol nach Vorlage in Header, Footer und Rechtsseiten einsetzen, Favicon und Apple-Touch-Icon aktualisieren. Header-Wortmarke mit mittiger, leichter Berufszeile und feinen Strichen. | Umgesetzt |
 | 4 | Helle Flächen aus Bewertungen und Profil abwechseln. Kontakt rechts beigefarben abtönen. Hero auf Mobile zentrieren und leichter setzen, dunklen Kontaktblock ausschließlich auf Mobile aufhellen. | Umgesetzt |
 | 5 | Alle 56 deutschen Rezensionstexte als separate russische Fassungen hinterlegen und einzeln lesbar machen. Originale, Bewertungen und Reihenfolge erhalten. | Umgesetzt |
-| 6 | Produktionsbuild und Tests ausführen. Desktop, Mobile, DE/RU, Kontaktziele, Hintergrundwechsel, Logo und Rezensionen im Browser prüfen. | Browserprüfung läuft |
+| 6 | Produktionsbuild und Tests ausführen. Desktop, Mobile, DE/RU, Kontaktziele, Hintergrundwechsel, Logo und Rezensionen im Browser prüfen. | Abgeschlossen |
 
 ## Entscheidungen
 
@@ -30,4 +30,9 @@ Prompt für den Freistellversuch:
 
 ## Prüfergebnisse und Freigabe
 
-Hier werden die abgeschlossenen Prüfungen, verbleibende Punkte und die zur Freigabe offenen Texte ergänzt.
+- Standardbuild, Farbvergleichs-Build, 14 Projekttests und `git diff --check` bestanden.
+- Navigation, Logo und Rechtsseiten, Kontakt sowie Review-Dialoge und Übersetzungswechsel in Edge geprüft. Je nach Suite wurden Breiten von 320 bis 1920 px in beiden Sprachen abgedeckt. Im dunklen Profil am Ende ändert sich die Füllung nur auf Mobile.
+- Acht Farbwelten auf Desktop und Mobile durchgeschaltet. Reihenfolge, Inhalte und Scrollstand sind beim Wechsel stabil geblieben. Der kleinste im Test ermittelte Textkontrast war 4,90:1.
+- Die gekürzte Kontaktfläche kann auf manchen Tablets den oberen Scroll-Schwellwert für die Navigation nicht mehr erreichen. Die Navigation markiert den letzten Abschnitt nun auch am Dokumentende korrekt.
+- Offene Freigabepunkte sind das echte Porträt und der persönliche Text, die sprachliche Freigabe der russischen Fassungen sowie die Prüfung des aktualisierten Datenschutzentwurfs und der Review-Nutzungsrechte. Die SMS-Zieladresse ist technisch geprüft. Das Öffnen einer echten Nachrichten-App hängt vom Gerät ab.
+- Die lokale Prüfung läuft auf `http://127.0.0.1:5176/`. Der umgesetzte Arbeitsstand ist in `4b68c4f` gesichert. `checkpoint/customer-feedback-ready-20261206` zeigt auf den Stand nach der Nachprüfung.
