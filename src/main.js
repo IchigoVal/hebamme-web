@@ -650,6 +650,6 @@ initializeMobileContact()
 initializeServicesTrack()
 initializeNavigationState()
 
-if (import.meta.env.DEV && window === window.top && document.querySelector('.hero-section')) {
+if (window === window.top && document.querySelector('.hero-section')) {
   import('./dev-section-colors.js')
 }
