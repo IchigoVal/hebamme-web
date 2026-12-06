@@ -58,30 +58,29 @@
       a: {
         background: '#FAF7F5',
         description: 'A: warmes Off-White #FAF7F5',
-        css: `body, .hero-section, .services-section, .reviews-section { background: #FAF7F5 !important; }
-          .marina-services-section { background: #F9F2EF !important; }
-          .personal-section, .faq-section { background: #F7F0EC !important; }`,
+        css: `:root { --section-light: #FAF7F5; --section-warm: #F7F0EC; }
+          body { background: var(--section-light); }`,
       },
       b: {
         background: 'linear-gradient(180deg, #FAF7F5 0%, #FDF9F7 50%, #F7EFEB 100%)',
         description: 'B: sanfter Verlauf #FAF7F5 → #FDF9F7 → #F7EFEB',
-        css: `body, .hero-section, .services-section, .reviews-section { background: linear-gradient(180deg, #FAF7F5 0%, #FDF9F7 50%, #F7EFEB 100%) !important; }
-          .marina-services-section { background: linear-gradient(180deg, #F7EFEB 0%, #FDF9F7 100%) !important; }
-          .personal-section, .faq-section { background: linear-gradient(180deg, #F7EFEB 0%, #FAF7F5 100%) !important; }`,
+        css: `:root {
+            --section-light: linear-gradient(180deg, #FAF7F5 0%, #FDF9F7 50%, #F7EFEB 100%);
+            --section-warm: linear-gradient(180deg, #F7EFEB 0%, #FAF7F5 100%);
+          }
+          body { background: var(--section-light); }`,
       },
       c: {
         background: '#F8F4ED',
         description: 'C: helles Leinen mit warmen Sandtönen',
-        css: `body, .hero-section, .services-section, .reviews-section { background: #F8F4ED !important; }
-          .marina-services-section { background: #F5EEE5 !important; }
-          .personal-section, .faq-section { background: #F1E9DE !important; }`,
+        css: `:root { --section-light: #F8F4ED; --section-warm: #F1E9DE; }
+          body { background: var(--section-light); }`,
       },
       d: {
         background: '#F5F6F0',
         description: 'D: sanftes Salbei-Off-White mit einem Hauch Grün',
-        css: `body, .hero-section, .services-section, .reviews-section { background: #F5F6F0 !important; }
-          .marina-services-section { background: #F0F2EA !important; }
-          .personal-section, .faq-section { background: #EDF0E7 !important; }`,
+        css: `:root { --section-light: #F5F6F0; --section-warm: #EDF0E7; }
+          body { background: var(--section-light); }`,
       },
       ...editorialVariants,
     }

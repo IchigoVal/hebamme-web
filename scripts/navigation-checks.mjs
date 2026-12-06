@@ -1,7 +1,7 @@
 // Regression checks for navigation labels, anchors, responsive fit and focus.
 export async function runNavigationChecks({base,send,evaluate,screenshot,wait,click,press,assert,caseFilter}) {
   const targets=['hebammenhilfe','leistungen','vorstellung','bewertungen','wissen','kontakt']
-  const labels={de:['Leistungen','Wann anfragen','Über Marina','Bewertungen','Gut zu wissen','Kontakt'],ru:['Услуги','Когда обратиться','О Марине','Отзывы','Полезно знать','Контакты']}
+  const labels={de:['Leistungen','Wann anfragen','Über Mich','Bewertungen','Gut zu wissen','Kontakt'],ru:['Услуги','Когда обратиться','Обо мне','Отзывы','Полезно знать','Контакты']}
   const cases=[]
   for (const width of [320,390,768,1024,1199,1200,1280,1440]) for (const language of ['de','ru']) {
     const name=width+'/'+language, check=(value,description)=>assert(value,name+': '+description)

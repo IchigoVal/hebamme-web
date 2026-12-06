@@ -29,7 +29,7 @@ const paints = {
   contactButton: '.contact-actions .btn--primary',
   link: '.hero-inquiry-link',
 }
-const protectedPaints = ['kontakt', 'header', 'contactPanel', 'contactProfile', 'serviceCard', 'heroButton', 'contactButton', 'link']
+const protectedPaints = ['header', 'contactPanel', 'contactProfile', 'serviceCard', 'heroButton', 'contactButton', 'link']
 const solidColors = { original: 'rgb(255, 253, 249)', a: 'rgb(250, 247, 245)', c: 'rgb(248, 244, 237)', d: 'rgb(245, 246, 240)' }
 const contrastRoles = {
   4.5: [
@@ -356,7 +356,7 @@ try {
       if (variant === 'b') {
         assert(paint.body[1].startsWith('linear-gradient(') && paint.hero[1].startsWith('linear-gradient('), label)
       } else if (solidColors[variant]) {
-        const hero = variant === 'original' ? 'rgb(245, 239, 231)' : solidColors[variant]
+        const hero = solidColors[variant]
         assert.deepEqual(paint.body.slice(0, 2), [solidColors[variant], 'none'], `${label} Seitenhintergrund`)
         assert.deepEqual(paint.hero.slice(0, 2), [hero, 'none'], `${label} Hero-Hintergrund`)
       }

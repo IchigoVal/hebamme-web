@@ -1,5 +1,4 @@
 /* Reference-led treatment of the confirmed services; scoped to this section. */
-.marina-services-section { background: #faf4f1; }
 .marina-services-heading { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(2.5rem, 4vw, 4rem); margin-bottom: clamp(3rem, 4vw, 4rem); }
 .marina-services-heading h2 { font-size: var(--feature-title-size); line-height: 1.04; }
 .marina-services-introduction { max-width: 50rem; padding-left: clamp(2rem, 4vw, 4rem); border-left: 1px solid rgba(173, 105, 86, .38); color: var(--cocoa); font-size: 1rem; line-height: 1.6; }

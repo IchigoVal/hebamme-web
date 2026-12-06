@@ -23,7 +23,7 @@ const translations = {
       previousCard: 'Vorherige Karte',
       nextCard: 'Nächste Karte',
       floatingPhone: 'Marina Rymmer unter 0176 23488396 anrufen',
-      floatingWhatsapp: 'WhatsApp-Chat mit Marina Rymmer öffnen',
+      floatingSms: 'SMS an Marina Rymmer schreiben',
     },
     brand: {
       subline: 'Hebamme',
@@ -31,13 +31,13 @@ const translations = {
     nav: {
       orientation: 'Leistungen',
       services: 'Wann anfragen',
-      about: 'Über Marina',
+      about: 'Über Mich',
       reviews: 'Bewertungen',
       knowledge: 'Gut zu wissen',
       contact: 'Kontakt',
     },
     cta: {
-      whatsapp: 'WhatsApp schreiben',
+      sms: 'SMS schreiben',
       call: '0176 23488396',
     },
     hero: {
@@ -91,7 +91,7 @@ const translations = {
         {
           question: 'Was gilt bei akuten Beschwerden?',
           answer:
-            'Diese Website und WhatsApp sind keine Notfallkanäle. Bei Lebensgefahr oder starken Beschwerden wähle 112. Bei dringenden, nicht lebensbedrohlichen Beschwerden außerhalb ärztlicher Sprechzeiten hilft 116117.',
+            'Diese Website und SMS sind keine Notfallkanäle. Bei Lebensgefahr oder starken Beschwerden wähle 112. Bei dringenden, nicht lebensbedrohlichen Beschwerden außerhalb ärztlicher Sprechzeiten hilft 116117.',
         },
       ],
     },
@@ -101,7 +101,7 @@ const translations = {
       languages: 'Deutsch / Русский',
     },
     profile: {
-      title: 'Über Marina',
+      title: 'Über Mich',
       portrait: 'Platz für Marinas Porträt',
       draft: 'Textentwurf',
       introduction: 'Hallo, ich bin Marina Rymmer und arbeite seit [Anzahl] Jahren als Hebamme. In Nürnberg begleite ich Familien auf Deutsch und Russisch.',
@@ -117,10 +117,8 @@ const translations = {
       title: 'Deine erste Anfrage',
       intro:
         'Für den Anfang reichen diese Angaben – auf Deutsch oder Russisch:',
-      details: ['Dein Name', 'Dein Wohnort', 'Errechneter Geburtstermin, falls relevant', 'Dein Anliegen in wenigen Worten'],
-      privacyNote:
-        'Bitte sende medizinische Befunde, Fotos oder ausführliche Gesundheitsdaten nicht ungefragt über WhatsApp.',
-      whatsapp: 'WhatsApp schreiben',
+      details: ['Dein Name', 'Dein Wohnort', 'Errechneter Geburtstermin'],
+      signoff: 'Ich freue mich darauf, dich kennenzulernen.',
       phone: 'Jetzt anrufen',
     },
     footer: {
@@ -163,7 +161,7 @@ const translations = {
       previousCard: 'Предыдущая карточка',
       nextCard: 'Следующая карточка',
       floatingPhone: 'Позвонить Marina Rymmer по номеру 0176 23488396',
-      floatingWhatsapp: 'Открыть чат WhatsApp с Marina Rymmer',
+      floatingSms: 'Написать SMS Марине Риммер',
     },
     brand: {
       subline: 'Акушерка',
@@ -171,13 +169,13 @@ const translations = {
     nav: {
       orientation: 'Услуги',
       services: 'Когда обратиться',
-      about: 'О Марине',
+      about: 'Обо мне',
       reviews: 'Отзывы',
       knowledge: 'Полезно знать',
       contact: 'Контакты',
     },
     cta: {
-      whatsapp: 'Написать в WhatsApp',
+      sms: 'Написать SMS',
       call: '0176 23488396',
     },
     hero: {
@@ -232,7 +230,7 @@ const translations = {
         {
           question: 'Что делать при острых симптомах?',
           answer:
-            'Этот сайт и WhatsApp не подходят для экстренных обращений. При угрозе жизни или тяжёлых симптомах звоните 112. Если помощь нужна срочно, но угрозы жизни нет, а врачебная практика закрыта, звоните 116117.',
+            'Этот сайт и SMS не подходят для экстренных обращений. При угрозе жизни или тяжёлых симптомах звоните 112. Если помощь нужна срочно, но угрозы жизни нет, а врачебная практика закрыта, звоните 116117.',
         },
       ],
     },
@@ -242,7 +240,7 @@ const translations = {
       languages: 'Русский / Deutsch',
     },
     profile: {
-      title: 'О Марине',
+      title: 'Обо мне',
       portrait: 'Место для портрета Марины',
       draft: 'Черновик текста',
       introduction: 'Здравствуйте, я Марина Риммер. Я работаю акушеркой [количество лет]. В Нюрнберге я помогаю семьям на немецком и русском языках.',
@@ -258,10 +256,8 @@ const translations = {
       title: 'Первое обращение',
       intro:
         'Для начала достаточно этих сведений — по-русски или по-немецки:',
-      details: ['Ваше имя', 'Место жительства', 'Предполагаемая дата родов, если актуально', 'Кратко — с чем вы обращаетесь'],
-      privacyNote:
-        'Пожалуйста, не отправляйте без предварительной договорённости медицинские заключения, фотографии или подробные сведения о здоровье через WhatsApp.',
-      whatsapp: 'Написать в WhatsApp',
+      details: ['Ваше имя', 'Место жительства', 'Предполагаемая дата родов'],
+      signoff: 'Буду рада с вами познакомиться.',
       phone: 'Позвонить',
     },
     footer: {
@@ -496,8 +492,8 @@ function initializeMobileContact() {
   const hero = document.querySelector('.hero-section')
   const header = document.querySelector('.site-header')
   const cardControls = document.querySelector('[data-services-controls]')
-  const contactWhatsapp = document.querySelector('.contact-actions a[href*="wa.me"]')
-  if (!mobileContact || !hero || !servicesTrack || !cardControls || !contactWhatsapp || !header) return
+  const contactSms = document.querySelector('.contact-actions a[href^="sms:"]')
+  if (!mobileContact || !hero || !servicesTrack || !cardControls || !contactSms || !header) return
 
   const mobile = window.matchMedia('(max-width: 719px)')
   let scheduled = false
@@ -523,9 +519,9 @@ function initializeMobileContact() {
     const dockStyle = getComputedStyle(mobileContact)
     const bottomPadding = parseFloat(dockStyle.paddingBottom) || 0
     const safeArea = Math.max(0, bottomPadding - (parseFloat(dockStyle.paddingTop) || 0))
-    const contact = contactWhatsapp.getBoundingClientRect()
+    const contact = contactSms.getBoundingClientRect()
     // Hand over once the entire regular button fits. Keep it in charge while at least
-    // a 44px-high target remains reachable, avoiding two competing WhatsApp buttons.
+    // a 44px-high target remains reachable, avoiding two competing SMS buttons.
     contactReachable = contactReachable
       ? Math.min(contact.bottom, viewportBottom - safeArea) - Math.max(contact.top, headerBottom) >= 44
       : contact.top >= headerBottom + 8 && contact.bottom <= viewportBottom - bottomPadding
@@ -548,7 +544,7 @@ function initializeMobileContact() {
   window.visualViewport?.addEventListener('resize', schedule)
   window.visualViewport?.addEventListener('scroll', schedule)
   // A first-visit reveal can move the regular action into reach without another scroll.
-  contactWhatsapp.closest('[data-reveal]')?.addEventListener('transitionend', schedule)
+  contactSms.closest('[data-reveal]')?.addEventListener('transitionend', schedule)
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(schedule)
     observer.observe(document.querySelector('main'))

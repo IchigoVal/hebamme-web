@@ -140,7 +140,7 @@ export async function runImplementationChecks({base,phase,caseFilter,send,evalua
       await shot('after-cards')
     }
     await at('#kontakt',86);await wait(800)
-    check(await visible()===enabled,'contact beginning keeps WhatsApp available')
+    check(await visible()===enabled,'contact beginning keeps SMS available')
     await shot('contact-start')
     // Use fresh geometry after provider loading and language changes; never cache document offsets.
     const handoffs=[]
@@ -167,7 +167,7 @@ export async function runImplementationChecks({base,phase,caseFilter,send,evalua
         }
       }
       await at('.contact-actions a',height-safe-70)
-      check(!await visible(),'reachable regular WhatsApp suppresses dock')
+      check(!await visible(),'reachable regular SMS link suppresses dock')
       await shot(`handoff-safe-${safe}`)
       if(mobile){await at('[data-services-controls]',height-60);check(!await visible() && !await overlap(),`safe ${safe}: no card control overlap`);await shot(`cards-controls-safe-${safe}`)}
     }
@@ -181,7 +181,7 @@ export async function runImplementationChecks({base,phase,caseFilter,send,evalua
     await send('Emulation.setEmulatedMedia',{features:[]})
     if(final) {
       // Added in the subsequent scoped phases: F3, F4 and F5.
-      const colors=await evaluate(`['.marina-services-introduction p:last-child','.marina-service-topics','.contact-copy > p','.contact-privacy-note'].map(s=>{const e=document.querySelector(s);return {selector:s,color:getComputedStyle(e).color,background:getComputedStyle(e.closest('.marina-services-section,.contact-panel')).backgroundColor}})`)
+      const colors=await evaluate(`['.marina-services-introduction p:last-child','.marina-service-topics','.contact-copy > p','.contact-signoff'].map(s=>{const e=document.querySelector(s);return {selector:s,color:getComputedStyle(e).color,background:getComputedStyle(e.closest('.marina-services-section,.contact-panel')).backgroundColor}})`)
       const luminance=rgb=>{const c=rgb.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
       for(const c of colors){const a=luminance(c.color),b=luminance(c.background);c.ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
       check(colors.every(c=>c.ratio>=5),'targeted small text contrast at least 5:1')

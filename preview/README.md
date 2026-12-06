@@ -13,7 +13,7 @@ Im Projektordner mit `npm run dev -- --host 127.0.0.1 --port 5176` starten und d
 | F · Eukalyptus & Stein | Mineralisches Grün mit dunklem Blattgrün |
 | G · Taupe & Pflaume | Gedämpfte Mauvetöne mit Pflaumenakzent |
 
-Zum Vergleichen auf derselben Seite bis zur gewünschten Stelle scrollen und dort die Farbe wechseln. Besonders aussagekräftig sind die Kombination mit den Hauttönen im Hero, die geöffneten Leistungen und der Übergang von „Über Marina“ zu den Bewertungen. Mit `?variant=e`, `?variant=f` oder `?variant=g` lässt sich ein Entwurf direkt öffnen.
+Zum Vergleichen auf derselben Seite bis zur gewünschten Stelle scrollen und dort die Farbe wechseln. Die Flächen wechseln zwischen den Grundtönen aus „Über Mich“ und den Bewertungen. Mit `?variant=e`, `?variant=f` oder `?variant=g` lässt sich ein Entwurf direkt öffnen.
 
 ## GitHub-Pages-Vorschau
 

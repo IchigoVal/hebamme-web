@@ -41,7 +41,7 @@ export async function runTargetedChecks({base,phase,matrix,send,evaluate,screens
       assert(dimensions.languageTargets.every(r=>r.width>=44 && r.height>=44) && (width>719 || dimensions.languageGap>=12),`${width}/${language}: separate 44px language targets with mobile gap`)
       if(width<720) assert(await evaluate(`(() => {const brand=document.querySelector('.header-inner > .brand').getBoundingClientRect(),menu=document.querySelector('.menu-toggle').getBoundingClientRect(),lang=document.querySelector('.lang-switch').getBoundingClientRect();return brand.left>=menu.right+8 && lang.left>=brand.right+8})()`),`${width}/${language}: header controls do not crowd brand`)
       assert(dimensions.phone==='tel:+4917623488396',`${width}/${language}: direct phone destination`)
-      assert(await evaluate(`getComputedStyle(document.querySelector('.contact-privacy-note')).borderTopWidth==='0px'`),`${width}/${language}: duplicate contact divider removed`)
+      assert(await evaluate(`!document.querySelector('.contact-privacy-note')`),`${width}/${language}: obsolete contact note removed`)
     }
     for (const [name,selector,block] of [['orientation','#hebammenhilfe','start'],['cards','[data-services-controls]','center'],['reviews','#bewertungen','start'],['faq','#wissen','start'],['contact','#kontakt','start'],['inquiry','#ablauf','start'],['end','.site-footer','end']]) {
       if (width>719 && name==='cards') await go('#leistungen')
@@ -55,7 +55,7 @@ export async function runTargetedChecks({base,phase,matrix,send,evaluate,screens
     if(width<720) {
       await go('#hebammenhilfe')
       if(checking) {
-        assert(await evaluate(`document.querySelector('.mobile-contact a').href==='https://wa.me/4917623488396' && document.querySelector('.mobile-contact a').getBoundingClientRect().height>=48`),`${width}/${language}: WhatsApp destination and 48px target`)
+        assert(await evaluate(`document.querySelector('.mobile-contact a').href==='sms:+4917623488396' && document.querySelector('.mobile-contact a').getBoundingClientRect().height>=48`),`${width}/${language}: SMS destination and 48px target`)
         await press('Tab','Tab',9)
         await go('#hebammenhilfe')
         await evaluate(`document.querySelector('.mobile-contact a').focus({preventScroll:true})`)

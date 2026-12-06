@@ -6,6 +6,7 @@ import os from 'node:os'
 
 export async function runReviewChecks({base,send,evaluate,screenshot,wait,click,press,assert,requests}) {
   const data = JSON.parse(await readFile(new URL('../src/data/reviews/reviews.public.json', import.meta.url), 'utf8'))
+  const russian = JSON.parse(await readFile(new URL('../src/data/reviews/reviews.de-to-ru.json', import.meta.url), 'utf8'))
   const baselineFile = await readFile(path.join(os.tmpdir(), 'hebamme-astra-baseline/report.json'), 'utf8').catch(error => {
     if (error.code !== 'ENOENT') throw error
     return null
@@ -86,6 +87,16 @@ export async function runReviewChecks({base,send,evaluate,screenshot,wait,click,
       await frame()
       check(await evaluate("!document.querySelector('.review-reader').open && document.activeElement===document.querySelector('.review-toggle') && !document.documentElement.classList.contains('review-reader-open')"), 'Escape restores trigger focus and page scrolling')
       check(await gridGeometry()===initialGrid, 'closing reader leaves grid unchanged')
+      await focus('.review-card-actions .review-translate')
+      await press('Enter','Enter',13)
+      const expectedRussian = JSON.stringify(russian[data.reviews[0].id])
+      check(await evaluate(`document.querySelector('.review-reader').open && document.querySelector('#review-reader-text').lang==='ru' && document.querySelector('#review-reader-text').textContent===${expectedRussian} && !!document.querySelector('.review-translation-note').textContent`), 'translation opens individually with a Russian language marker')
+      await focus('.review-reader .review-translate')
+      await press('Enter','Enter',13)
+      check(await evaluate(`document.querySelector('#review-reader-text').textContent===${JSON.stringify(data.reviews[0].text)} && !document.querySelector('.review-translation-note').textContent`), 'reader toggle restores the exact original wording')
+      await press('Escape','Escape',27)
+      await frame()
+      check(await evaluate("document.activeElement===document.querySelector('.review-card-actions .review-translate')"), 'translation dialog restores focus to its own trigger')
 
       await click('.reviews-more')
       await frame()
@@ -132,6 +143,8 @@ export async function runReviewChecks({base,send,evaluate,screenshot,wait,click,
   assert(await evaluate("document.querySelector('.reviews-more').hidden && document.activeElement===document.querySelectorAll('.review')[60]"), 'completion hides exhausted action and keeps meaningful focus')
   const actual = await evaluate("[...document.querySelectorAll('.review-item')].map(e=>({id:e.dataset.reviewId,text:e.querySelector('.review-text').textContent}))")
   assert(JSON.stringify(actual)===JSON.stringify(data.reviews.map(({id,text})=>({id,text}))), 'all exact original texts and IDs retained in original order')
+  const translatable = await evaluate("[...document.querySelectorAll('.review-item')].filter(e => e.querySelector('.review-translate')).map(e => e.dataset.reviewId)")
+  assert(JSON.stringify(translatable)===JSON.stringify(Object.keys(russian)), 'translation controls appear for all and only German reviews')
   assert(await evaluate("document.querySelectorAll('.review-item')[40].querySelector('.review-author').textContent==='Andrea Michel' && document.querySelectorAll('.review-item')[40].querySelector('.review-rating').getAttribute('aria-label').startsWith('2 ')"), '2-star review remains at original position 41')
   assert(await evaluate("[...document.querySelectorAll('.review-item')].every(e=>e.querySelector('.review-date').textContent && e.querySelector('.review-date').title.includes('21.09.2026'))"), 'all reviews have captured Google date with snapshot context')
   assert(await evaluate("document.querySelectorAll('.review-text span[lang=\"ru\"]').length>0 && document.querySelectorAll('.review-text span[lang=\"hu\"]').length>0 && document.querySelectorAll('.review-text span[lang=\"en\"]').length>0"), 'original Russian, Hungarian and English language attributes retained')

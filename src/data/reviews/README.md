@@ -43,3 +43,6 @@ node scripts/deep-pass-browser.mjs http://127.0.0.1:4175/ final-implementation
 ```
 
 Der vorhandene Edge-Testweg benötigt Windows/Edge und Node 22+, keine neue Abhängigkeit. `BROWSER_PATH` kann einen anderen Chromium-Pfad setzen. Berichte/Screenshots bleiben in `%TEMP%/hebamme-astra-<phase>/`. Ein vorhandener Baseline-Bericht wird für Geometrievergleiche mitgenutzt; ohne ihn laufen die funktionalen Reviewchecks weiterhin.
+## Optionale Übersetzungen
+
+`reviews.de-to-ru.json` enthält redaktionelle russische Übersetzungen für die 56 als deutsch erfassten Textbewertungen dieses Snapshots. Die Schlüssel sind die Original-IDs, der Wortlaut in `reviews.public.json` bleibt die Quelle. Bei einer Aktualisierung des Snapshots müssen neue oder bearbeitete Texte mit den Übersetzungen abgeglichen werden. In der Website öffnet die Übersetzung einen Lesedialog mit Sprachhinweis und Umschaltung auf das deutsche Original.

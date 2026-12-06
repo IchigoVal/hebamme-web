@@ -4,7 +4,7 @@ Recherchestand: 19.09.2026
 
 Diese Datei dokumentiert die Quellen für allgemeine Aussagen über Hebammenhilfe und für die Vorstellung von Marina Rymmer.
 
-## Über Marina
+## Über Mich
 
 - Name, Berufsbezeichnung, Ort und Betreuungssprachen entsprechen den bestehenden Angaben der Website.
 - Der Text zur Begleitung stützt sich auf die Abschnitte „Schwangerschaft“, „Individuelle Geburtsvorbereitung“ und „Wochenbett“ in [MARINA_LEISTUNGEN.md](MARINA_LEISTUNGEN.md).
@@ -45,4 +45,4 @@ Diese Datei dokumentiert die Quellen für allgemeine Aussagen über Hebammenhilf
 - Allgemeine Quellen allein bestätigen keine konkreten Leistungen von Marina Rymmer. Die bestätigten Leistungen stehen in `MARINA_LEISTUNGEN.md`.
 - Es werden keine Verfügbarkeit, Betreuungsform, Einsatzgebiete, Kosten oder Qualifikationen von Marina ergänzt.
 - Konkrete Leistungs- und Kapazitätsfragen werden auf die direkte Anfrage verwiesen.
-- Website und WhatsApp werden ausdrücklich nicht als Notfallkanäle dargestellt.
+- Website und SMS werden ausdrücklich nicht als Notfallkanäle dargestellt.

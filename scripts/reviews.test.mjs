@@ -6,6 +6,17 @@ import { createPublicReviews, normalizeLineBreaks, readReviewSources } from './p
 const { source, verified } = await readReviewSources()
 const data = createPublicReviews(source, verified)
 
+test('every German original has a separate Russian translation, without changing the source snapshot', async () => {
+  const russian = JSON.parse(await readFile(new URL('../src/data/reviews/reviews.de-to-ru.json', import.meta.url), 'utf8'))
+  const originals = data.reviews.filter(review => review.language === 'de')
+  assert.deepEqual(Object.keys(russian), originals.map(review => review.id))
+  for (const review of originals) {
+    assert.match(russian[review.id], /[А-Яа-яЁё]/u)
+    assert.notEqual(russian[review.id], review.text)
+    assert.equal(russian[review.id].split('\n\n').length, review.text.split('\n\n').length)
+  }
+})
+
 test('all 66 ratings contribute; exactly 62 nonempty texts and the 2-star review remain', () => {
   assert.deepEqual(data.summary, { total: 66, rating: 5, ratingOnly: 4, distribution: { 1: 0, 2: 1, 3: 0, 4: 0, 5: 65 } })
   assert.equal(data.reviews.length, 62)

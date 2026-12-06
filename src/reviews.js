@@ -1,4 +1,5 @@
 import snapshot from './data/reviews/reviews.public.json'
+import russianTranslations from './data/reviews/reviews.de-to-ru.json'
 import googleMark from './assets/google-g.png'
 import './reviews.css'
 
@@ -11,6 +12,9 @@ const copy = {
     newTab: 'öffnet in einem neuen Tab',
     dateContext: date => 'Zeitangabe von Google beim Abruf am ' + date,
     read: 'Weiterlesen',
+    translate: 'Auf Russisch lesen',
+    original: 'Deutsches Original anzeigen',
+    translationNote: 'Russische Übersetzung aus dem Deutschen',
     close: 'Schließen',
     rating: value => value + ' von 5 Sternen',
     more: count => count + ' weitere Bewertungen',
@@ -26,6 +30,9 @@ const copy = {
     newTab: 'откроется в новой вкладке',
     dateContext: date => 'Срок, указанный Google при сборе данных ' + date,
     read: 'Читать полностью',
+    translate: 'Читать по-русски',
+    original: 'Показать оригинал на немецком',
+    translationNote: 'Перевод с немецкого на русский',
     close: 'Закрыть',
     rating: value => value + ' из 5 звёзд',
     more: count => 'Показать ещё ' + count,
@@ -70,6 +77,7 @@ export function initializeReviews(root) {
   const pageSize = () => mobileViewport.matches ? 3 : 6
   let visible = pageSize()
   let activeReview = null
+  let showTranslation = false
   let returnFocus = null
   let measurementFrame = 0
   const labels = new Map()
@@ -148,8 +156,14 @@ export function initializeReviews(root) {
   readerFacts.append(readerRating, readerDate)
   const readerQuote = element('blockquote', 'review-reader-quote')
   const readerText = element('p', 'review-text')
+  const readerLanguageNote = element('p', 'review-translation-note')
+  readerLanguageNote.setAttribute('role', 'status')
+  const readerTranslate = element('button', 'review-translate')
+  readerTranslate.type = 'button'
+  readerText.id = 'review-reader-text'
+  readerTranslate.setAttribute('aria-controls', readerText.id)
   readerQuote.append(readerText)
-  readerBody.append(readerFacts, readerQuote)
+  readerBody.append(readerFacts, readerTranslate, readerLanguageNote, readerQuote)
   reader.append(readerHeader, readerBody)
   root.replaceChildren(summary, list, footer, reader)
 
@@ -171,12 +185,23 @@ export function initializeReviews(root) {
     readerAuthor.replaceChildren(element('bdi', null, activeReview.author))
     writeRating(readerRating, activeReview)
     updateDate(readerDate, activeReview)
+    const translation = activeReview.language === 'de' ? russianTranslations[activeReview.id] : undefined
+    readerTranslate.hidden = !translation
+    readerTranslate.textContent = showTranslation ? t().original : t().translate
+    readerLanguageNote.textContent = showTranslation ? t().translationNote : ''
+    if (showTranslation && translation) {
+      readerText.lang = 'ru'
+      readerText.textContent = translation
+    } else {
+      readerText.removeAttribute('lang')
+      writeReviewText(readerText, activeReview)
+    }
   }
 
-  function openReader(review, trigger) {
+  function openReader(review, trigger, translated = false) {
     activeReview = review
+    showTranslation = translated
     returnFocus = trigger
-    writeReviewText(readerText, review)
     updateReader()
     reader.showModal()
     document.documentElement.style.setProperty('--review-scrollbar-width', (window.innerWidth - document.documentElement.clientWidth) + 'px')
@@ -186,12 +211,16 @@ export function initializeReviews(root) {
   }
 
   close.addEventListener('click', () => reader.close())
+  readerTranslate.addEventListener('click', () => {
+    showTranslation = !showTranslation
+    updateReader()
+  })
   reader.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return
     if (event.shiftKey && (document.activeElement === close || document.activeElement === readerAuthor)) {
       event.preventDefault()
-      readerBody.focus()
-    } else if (!event.shiftKey && document.activeElement === readerBody) {
+      (readerTranslate.hidden ? readerBody : readerTranslate).focus()
+    } else if (!event.shiftKey && document.activeElement === (readerTranslate.hidden ? readerBody : readerTranslate)) {
       event.preventDefault()
       close.focus()
     }
@@ -258,12 +287,27 @@ export function initializeReviews(root) {
     toggle.setAttribute('aria-haspopup', 'dialog')
     toggle.setAttribute('aria-controls', reader.id)
     toggle.addEventListener('click', () => openReader(review, toggle))
-    article.append(meta, quote, toggle)
+    const reviewActions = element('div', 'review-card-actions')
+    reviewActions.append(toggle)
+    let translate
+    if (review.language === 'de' && russianTranslations[review.id]) {
+      translate = element('button', 'review-translate')
+      translate.type = 'button'
+      translate.setAttribute('aria-haspopup', 'dialog')
+      translate.setAttribute('aria-controls', reader.id)
+      translate.addEventListener('click', () => openReader(review, translate, true))
+      reviewActions.append(translate)
+    }
+    article.append(meta, quote, reviewActions)
     const update = () => {
       writeRating(rating, review)
       updateDate(date, review)
       toggle.textContent = t().read
       toggle.setAttribute('aria-label', t().read + ' – ' + review.author)
+      if (translate) {
+        translate.textContent = t().translate
+        translate.setAttribute('aria-label', t().translate + ' – ' + review.author)
+      }
     }
     update()
     labels.set(review.id, update)

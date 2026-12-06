@@ -149,7 +149,7 @@ try {
       anchors: [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.querySelector(a.getAttribute('href'))).map(a=>a.outerHTML),
       text: [...document.querySelectorAll('main > section:not(#bewertungen)')].map(s=>s.innerText).join(' '),
       sections: [...document.querySelectorAll('main > section')].map(s=>({id:s.id,height:s.offsetHeight})),
-      links: [...document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"], .footer-sources a')].map(a=>({text:a.textContent.trim()||a.getAttribute('aria-label'),href:a.href})),
+      links: [...document.querySelectorAll('a[href^="tel:"], a[href^="sms:"], .footer-sources a')].map(a=>({text:a.textContent.trim()||a.getAttribute('aria-label'),href:a.href})),
       clippedText: [...document.querySelectorAll('h1,h2,h3,p,summary')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>({text:e.textContent.trim(),width:e.clientWidth,scroll:e.scrollWidth})),
       translated: [...document.querySelectorAll('[data-i18n]')].map(e=>({key:e.dataset.i18n,value:e.dataset.i18nAttr?e.getAttribute(e.dataset.i18nAttr):e.textContent.trim()}))
     })`)
@@ -167,7 +167,7 @@ try {
       assert(!missingTranslations.length, `${width}/${language}: translations match`)
       assert(metrics.images.filter(i=>!i.src.startsWith('http')).every(i=>i.ok), `${width}/${language}: local images`)
       assert(!metrics.anchors.length, `${width}/${language}: anchors`)
-      assert(metrics.links.filter(l=>l.href.startsWith('tel:')).every(l=>l.href===({'112':'tel:112','116117':'tel:116117'}[l.text] || 'tel:+4917623488396')) && metrics.links.filter(l=>l.href.includes('wa.me')).every(l=>l.href==='https://wa.me/4917623488396'),`${width}/${language}: telephone and WhatsApp targets`)
+      assert(metrics.links.filter(l=>l.href.startsWith('tel:')).every(l=>l.href===({'112':'tel:112','116117':'tel:116117'}[l.text] || 'tel:+4917623488396')) && metrics.links.filter(l=>l.href.startsWith('sms:')).every(l=>l.href==='sms:+4917623488396'),`${width}/${language}: telephone and SMS targets`)
       if (phase === 'interaction') {
         assert(await evaluate(`(() => {
           const controls=[...document.querySelectorAll('.btn, .lang-switch__button, .menu-toggle, .services-controls button, .faq-list summary, .hero-inquiry-link, .contact-direct-phone, .desktop-nav a')].filter(e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden');
@@ -275,7 +275,7 @@ try {
       await wait(180)
       assert(await evaluate(`document.querySelector(${JSON.stringify(selector)}).matches(':active') && getComputedStyle(document.querySelector(${JSON.stringify(selector)})).transform==='matrix(1, 0, 0, 1, 0, 1)'`),`${name}: pressed feedback`)
       await screenshot(`1440-de-${name}-pressed`)
-      // Release outside the link: inspect feedback without contacting WhatsApp or a phone handler.
+      // Release outside the link: inspect feedback without contacting an SMS or phone handler.
       await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1,buttons:1})
       await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x:1,y:1})
     }
