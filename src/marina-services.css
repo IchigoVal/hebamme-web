@@ -28,7 +28,8 @@
 .marina-service-body { padding: 0 .7rem .7rem; }
 .marina-service-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: .3rem; background: #fcf6f3; font-size: .94rem; line-height: 1.75; hyphens: auto; overflow-wrap: anywhere; }
 .marina-service-text > p, .marina-service-text > ul { grid-column: 1 / -1; max-width: 48rem; }
-.marina-service-text h4 { margin: 0 0 1rem; font-size: 1.06rem; line-height: 1.45; }
+.marina-service-text h4 { margin: 0 0 1rem; font-size: 1.1875rem; line-height: 1.3; }
+.marina-service-text h4:lang(de) { font-weight: 650; }
 .marina-service-text p { margin: 0; }
 .marina-service-text ul { display: grid; gap: .55rem; margin: 0; padding-left: 1.15rem; }
 .marina-service-text li { padding-left: .15rem; }
