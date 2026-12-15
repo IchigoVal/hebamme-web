@@ -72,7 +72,6 @@ figure, p, h1, h2, h3 { margin: 0; }
 .brand-name { font-family: var(--font-display); }
 h1, h2, h3, h4 { color: var(--clay-dark); font-family: var(--font-heading); font-weight: var(--heading-weight); }
 h1, h2 { letter-spacing: -.032em; line-height: 1.02; }
-h2 .title-accent { font-style: italic; }
 h2 { font-size: clamp(3rem, 5.8vw, 5.2rem); }
 h3 { font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
 :focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; }
@@ -148,6 +147,7 @@ h3 { font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
 .hero-heading { display: grid; width: fit-content; max-width: 100%; justify-items: center; gap: .75rem; margin-inline: auto; text-align: center; }
 .eyebrow { display: flex; align-items: center; gap: .75rem; color: var(--clay-dark); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .eyebrow::before, .eyebrow::after { flex: 0 0 clamp(1.1rem, 3vw, 2.4rem); height: 1px; background: currentColor; opacity: .48; content: ''; }
+.hero-logo { display: none; }
 .hero-copy h1 { font-size: calc(var(--feature-title-size) * .84); white-space: nowrap; }
 .hero-intro {
   max-width: 29rem;
@@ -162,6 +162,10 @@ h3 { font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
 }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2.2rem; }
 .hero-actions .btn { min-height: 3.125rem; gap: .8rem; padding: .45rem .75rem; border-radius: .875rem; }
+@media (min-width: 960px) {
+  .hero-logo { display: block; width: clamp(6rem, 9vw, 8.5rem); height: auto; }
+  .hero-actions .btn { flex: 1 0 auto; min-height: 2.75rem; padding: .35rem 1rem; }
+}
 .hero-image { height: clamp(34rem, 65vh, 44rem); overflow: hidden; background: var(--sand); }
 .hero-image img { height: 100%; object-fit: cover; object-position: 55% 40%; }
 
@@ -456,7 +460,7 @@ html.reveal-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0
   .hero-visual { margin-inline: calc(-1 * var(--gutter)); }
   .hero-message { width: 100%; max-width: 42rem; justify-self: center; }
   .hero-intro { max-width: none; margin-top: 0; font-size: clamp(1.15rem, 4.8vw, 1.35rem); }
-  .hero-image { height: auto; aspect-ratio: 5 / 4; }
+  .hero-image { height: auto; aspect-ratio: 10 / 9; }
   .hero-image img { object-position: center 33%; }
   .hero-actions { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); max-width: 21rem; margin: 1.2rem auto 0; }
   .hero-actions .btn { gap: .45rem; padding-inline: .55rem; }

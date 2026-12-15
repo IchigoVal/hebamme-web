@@ -658,7 +658,3 @@ initializeFloatingContact()
 initializeMobileContact()
 initializeServicesTrack()
 initializeNavigationState()
-
-if (window === window.top && document.querySelector('.hero-section')) {
-  import('./dev-section-colors.js')
-}
