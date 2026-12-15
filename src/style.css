@@ -163,7 +163,8 @@ h3 { font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2.2rem; }
 .hero-actions .btn { min-height: 3.125rem; gap: .8rem; padding: .45rem .75rem; border-radius: .875rem; }
 @media (min-width: 960px) {
-  .hero-logo { display: block; width: clamp(6rem, 9vw, 8.5rem); height: auto; }
+  .hero-copy, .hero-message { position: relative; bottom: .75rem; }
+  .hero-logo { display: block; width: clamp(5.25rem, 8vw, 7.5rem); height: auto; }
   .hero-actions .btn { flex: 1 0 auto; min-height: 2.75rem; padding: .35rem 1rem; }
 }
 .hero-image { height: clamp(34rem, 65vh, 44rem); overflow: hidden; background: var(--sand); }
